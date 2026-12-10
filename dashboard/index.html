@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — the launch radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="head">
+  <div>
+    <h1>Token Radar</h1>
+    <p class="sub">Every pre-token protocol the snapshot carries, ranked by what a token launch could be worth.</p>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="model" id="model">
+  <h2>How the ranking works</h2>
+  <p class="formula">implied value = TVL × category multiple × growth × maturity × breadth</p>
+  <p class="model-text" id="model-text"></p>
+  <div class="sandbox">
+    <h3>Model sandbox — change the weights, watch the ranking move</h3>
+    <label>Growth weight <input type="range" id="gw" min="0" max="1" step="0.05" value="0.6"> <span id="gw-v">0.60</span></label>
+    <label>Maturity range <input type="range" id="mr" min="0" max="1" step="0.05" value="0.5"> <span id="mr-v">0.50</span></label>
+    <label>Breadth step <input type="range" id="bs" min="0" max="0.05" step="0.005" value="0.015"> <span id="bs-v">0.015</span></label>
+    <button id="reset" type="button">Reset to the board's weights</button>
+    <p class="note" id="sandbox-note">Showing the board's own values. The sandbox never changes board.json.</p>
+  </div>
+</section>
+
+<section class="cats" id="cats" aria-label="Categories"></section>
+
+<div class="controls">
+  <input id="q" type="search" placeholder="Search a protocol…" aria-label="Search">
+  <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+  <select id="sort" aria-label="Sort">
+    <option value="implied">Implied value ↓</option>
+    <option value="tvl">TVL ↓</option>
+    <option value="growth">7d change ↓</option>
+    <option value="age">Age ↓</option>
+    <option value="name">Name A–Z</option>
+  </select>
+  <div class="tabs" role="tablist">
+    <button id="tab-pre" type="button" class="active">Pre-token</button>
+    <button id="tab-live" type="button">Live token</button>
+  </div>
+</div>
+
+<main id="board"></main>
+
+<dialog id="detail"><div id="detail-body"></div><button id="detail-close" type="button">Close</button></dialog>
+
+<footer>
+  <p>Snapshot: DefiLlama, as of <span id="asof"></span>. Floor $50,000,000. Implied values are a model's estimate from TVL, category, 7-day growth, age and chain breadth — not a prediction of any launch.</p>
+  <p>Farm plans are steps a farmer can follow; costs are estimates. Never pay anyone to claim for you.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
